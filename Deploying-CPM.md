@@ -43,8 +43,11 @@ cd CPM/build/
 The next step is to configure the client. To do it, the user has to click on File -> Configuration. This will open the configuration window.
 ![Configuring](https://github.com/jmabuin/CPM/blob/master/doc/Images/Configuring.png)
 Here the parameters for this example will be:
+
 1. Cluster Node List - Usual Nodes: MasterNode
 2. Cluster Node List - Nodes Behind Master Node: computing1 and computing2
 3. Process Owner: The username of the process owner, this is the user that opens the SSH connection with the master node.
 4. Process name: The name of the process. If it is an MPI job, this will be the name of the program `./Program`. If it is a Hadoop job, the user can look for the string "container_"
 5. Process starts with: In the case of an MPI job, it will be the same than in the previous field. in the case of a Hadoop job, their processes usually starts with the location of the java executable.
+
+After configure the client and save the settings, the user only has to click on Start and, if the job is running, the program will start to get data from the cluster.
