@@ -4,9 +4,9 @@ We will put here an example of how to deploy CPM in a computing cluster. Let's a
 ![Deploying1](https://github.com/jmabuin/CPM/blob/master/doc/Images/Deploying1.png)
 The CPM tools we need to build in each one of these computers are:
 
-1. **In the user PC** - Here we only need the client tool, this is, the MonitoringProcesses tool. To build it, the user can go to the CPM main directory and run `make`, or go to the /src/MonitoringProcesses/ and also run `qmake` and then `make`.
+* **In the user PC** - Here we only need the client tool, this is, the MonitoringProcesses tool. To build it, the user can go to the CPM main directory and run `make`, or go to the /src/MonitoringProcesses/ and run `qmake` and then `make`.
 
-2. **In the Master Node** - Here the user needs to have the **MonitoringMasterDaemon** and the **MonitorinAgentDaemon** running. To build this two programs we need to SSH into the master node and download the **CPM** source code. After that, enter into the **CPM** directory and run `make MonitoringAgent && make MonitoringMaster`. The next step is to enter into the /CPM/build/ folder and run *./MonitoringMaster* and *./MonitoringAgent*.
+* **In the Master Node** - Here the user needs to have the **MonitoringMasterDaemon** and the **MonitorinAgentDaemon** running. To build this two programs we need to SSH into the master node and download the **CPM** source code. After that, enter into the **CPM** directory and run `make MonitoringAgent && make MonitoringMaster`. The next step is to enter into the /CPM/build/ folder and run *./MonitoringMaster* and *./MonitoringAgent*.
 
 ```bash
 git clone https://github.com/jmabuin/CPM.git
@@ -16,7 +16,7 @@ cd CPM/build/
 ./MonitoringMaster
 ./MonitoringAgent
 ```
-3. **In the Computing Nodes** - In these nodes we need to have the *MonitoringAgent* running. For that, we can copy the executable from the Master Node (typically the master and computing nodes have the same architecture) our build it in the computing node. For the first option:
+* **In the Computing Nodes** - In these nodes we need to have the *MonitoringAgent* running. For that, we can copy the executable from the Master Node (typically the master and computing nodes have the same architecture) our build it in the computing node. For the first option:
 ```bash
 scp CPM/build/MonitoringAgent computing1:~/MonitoringAgent
 ssh computing1
@@ -32,4 +32,13 @@ cd build
 ./MonitoringAgent
 ```
 
-This step has to be done also in the other Computing Node
+This step has to be done also in the other Computing Node.
+
+#Start Measures#
+To start taking measures, the user needs to start the client program. For that, he/she has to go to the CPM build folder and run `./MonitoringProcesses`.
+```bash
+cd CPM/build/
+./MonitoringProcesses
+```
+The next step is to configure the client. To do it, the user has to click on File -> Configuration. This will open the configuration window.
+![Configuring](https://github.com/jmabuin/CPM/blob/master/doc/Images/Configuring.png)
