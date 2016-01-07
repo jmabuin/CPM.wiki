@@ -6,7 +6,7 @@ The CPM tools we need to build in each one of these computers are:
 
 * **In the user PC** - Here we only need the client tool, this is, the MonitoringProcesses tool. To build it, the user can go to the CPM main directory and run `make`, or go to the /src/MonitoringProcesses/ and run `qmake` and then `make`.
 
-* **In the Master Node** - Here the user needs to have the **MonitoringMasterDaemon** and the **MonitorinAgentDaemon** running. To build this two programs we need to SSH into the master node and download the **CPM** source code. After that, enter into the **CPM** directory and run `make MonitoringAgent && make MonitoringMaster`. The next step is to enter into the /CPM/build/ folder and run *./MonitoringMaster* and *./MonitoringAgent*.
+* **In the Master Node** - Here the user needs to have the **MonitoringMaster** and the **MonitorinAgent** running. To build this two programs we need to SSH into the master node and download the **CPM** source code. After that, enter into the **CPM** directory and run `make MonitoringAgent && make MonitoringMaster`. The next step is to enter into the /CPM/build/ folder and run *./MonitoringMaster* and *./MonitoringAgent*.
 
 ```bash
 git clone https://github.com/jmabuin/CPM.git
